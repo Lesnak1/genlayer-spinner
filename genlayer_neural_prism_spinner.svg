@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 92" width="96" height="96" fill="none">
+  <style>
+    @keyframes glPrismFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.02); }
+    }
+    @keyframes glRingSpin {
+      0% { transform: rotate(0deg); stroke-dashoffset: 280; }
+      50% { stroke-dashoffset: 70; transform: rotate(180deg); }
+      100% { transform: rotate(360deg); stroke-dashoffset: -140; }
+    }
+    @keyframes glShardLeft {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      25% { transform: translate(-3.5px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.85)); }
+      75% { transform: translate(2px, 1px) scale(0.96); opacity: 0.8; }
+    }
+    @keyframes glShardRight {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+      25% { transform: translate(3.5px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.85)); }
+      75% { transform: translate(-2px, 1px) scale(0.96); opacity: 0.8; }
+    }
+    @keyframes glShardCore {
+      0%, 100% { transform: scale(0.88); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; filter: drop-shadow(0 0 12px #00F5A0); }
+    }
+    .gl-group { animation: glPrismFloat 3s ease-in-out infinite; transform-origin: 48.5px 46px; }
+    .ring { animation: glRingSpin 2.4s linear infinite; transform-origin: 48.5px 46px; }
+    .shard-l { animation: glShardLeft 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 46px; }
+    .shard-r { animation: glShardRight 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 46px; }
+    .shard-c { animation: glShardCore 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 55px; }
+  </style>
+
+  <defs>
+    <linearGradient id="glLeftGrad" x1="0" y1="0" x2="44" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="100%" stop-color="#4FACFE"/>
+    </linearGradient>
+    <linearGradient id="glRightGrad" x1="53" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A2BE2"/>
+      <stop offset="100%" stop-color="#4FACFE"/>
+    </linearGradient>
+    <linearGradient id="glCoreGrad" x1="39" y1="43" x2="58" y2="67" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5A0"/>
+      <stop offset="100%" stop-color="#00F2FE"/>
+    </linearGradient>
+    <linearGradient id="glRingGrad" x1="0" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="50%" stop-color="#8A2BE2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00F5A0"/>
+    </linearGradient>
+  </defs>
+
+  <g class="gl-group">
+    <!-- Outer Consensus Orbit Ring -->
+    <circle class="ring" cx="48.5" cy="46" r="42" stroke="url(#glRingGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="70 210"/>
+
+    <!-- Left Prism Shard (GenLayer Glyph Left) -->
+    <polygon class="shard-l" fill="url(#glLeftGrad)" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"/>
+
+    <!-- Right Prism Shard (GenLayer Glyph Right) -->
+    <polygon class="shard-r" fill="url(#glRightGrad)" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"/>
+
+    <!-- Core Adjudication Neural Shard -->
+    <polygon class="shard-c" fill="url(#glCoreGrad)" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+  </g>
+</svg>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenLayer Official Spinner Design — Showcase & Export</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #0b0f17;
+            --bg-card: rgba(18, 24, 38, 0.7);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-violet: #8a2be2;
+            --accent-emerald: #00f5a0;
+            --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body.light-theme {
+            --bg-page: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --border-card: rgba(0, 0, 0, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow */
+        .ambient-glow {
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.12) 0%, rgba(138, 43, 226, 0.06) 50%, transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light-theme h1 {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 50%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            backdrop-filter: blur(16px);
+            padding: 16px 24px;
+            border-radius: 18px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .btn-toggle {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-toggle.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #0b0f17;
+            border-color: transparent;
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+        }
+
+        /* Showcase Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(79, 172, 254, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 24px rgba(79, 172, 254, 0.15);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .spinner-stage {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .size-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        body.light-theme .size-row {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-copy-code {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-copy-code:hover {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #0b0f17;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(0, 242, 254, 0.3);
+        }
+
+        /* ==========================================================================
+           SPINNER 1: The GenLayer Neural Prism (Hero / Official Design)
+           ========================================================================== */
+        .gl-spinner-prism {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: gl-prism-float 3s ease-in-out infinite;
+        }
+
+        @keyframes gl-prism-float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.02); }
+        }
+
+        .gl-prism-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .gl-shard-left {
+            animation: gl-shard-left-anim 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            transform-origin: 48px 46px;
+        }
+
+        .gl-shard-right {
+            animation: gl-shard-right-anim 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            transform-origin: 48px 46px;
+        }
+
+        .gl-shard-core {
+            animation: gl-shard-core-anim 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            transform-origin: 48px 55px;
+        }
+
+        .gl-prism-ring {
+            animation: gl-ring-spin 2.4s linear infinite;
+            transform-origin: 48.5px 46px;
+        }
+
+        @keyframes gl-shard-left-anim {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+            25% { transform: translate(-3px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.8)); }
+            50% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+            75% { transform: translate(2px, 1px) scale(0.96); opacity: 0.8; }
+        }
+
+        @keyframes gl-shard-right-anim {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+            25% { transform: translate(3px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.8)); }
+            50% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+            75% { transform: translate(-2px, 1px) scale(0.96); opacity: 0.8; }
+        }
+
+        @keyframes gl-shard-core-anim {
+            0%, 100% { transform: scale(0.9); opacity: 0.7; filter: drop-shadow(0 0 4px #00f5a0); }
+            50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 12px #00f5a0); }
+        }
+
+        @keyframes gl-ring-spin {
+            0% { transform: rotate(0deg); stroke-dashoffset: 280; }
+            50% { stroke-dashoffset: 70; transform: rotate(180deg); }
+            100% { transform: rotate(360deg); stroke-dashoffset: -140; }
+        }
+
+        /* ==========================================================================
+           SPINNER 2: The Consensus Orbit (Multi-Validator Loop)
+           ========================================================================== */
+        .gl-spinner-orbit {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .gl-orbit-svg {
+            width: 100%;
+            height: 100%;
+            animation: gl-orbit-rotation 4s linear infinite;
+        }
+
+        @keyframes gl-orbit-rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .gl-orbit-node {
+            animation: gl-node-pulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes gl-node-pulse {
+            0% { r: 3.5; opacity: 0.6; }
+            100% { r: 5.5; opacity: 1; filter: drop-shadow(0 0 6px var(--accent-cyan)); }
+        }
+
+        /* ==========================================================================
+           SPINNER 3: Quantum Shard Pulse (Minimal & Ultra-Lightweight)
+           ========================================================================== */
+        .gl-spinner-shard {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gl-shard-svg {
+            width: 100%;
+            height: 100%;
+            animation: gl-shard-morph 2s ease-in-out infinite;
+        }
+
+        @keyframes gl-shard-morph {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(0, 242, 254, 0.4)); }
+            50% { transform: scale(1.1) rotate(180deg); filter: drop-shadow(0 0 16px rgba(138, 43, 226, 0.8)); }
+        }
+
+        /* Code Modal / Box */
+        .code-preview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(16px);
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .code-title {
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: #cbd5e1;
+            overflow-x: auto;
+            max-height: 240px;
+            line-height: 1.6;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00f5a0;
+            color: #0b0f17;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 8px 24px rgba(0, 245, 160, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="badge">✨ GenLayer Community Mission</div>
+            <h1>The GenLayer Portal Spinner</h1>
+            <p class="subtitle">An original, mathematical, 60fps loading animation suite engineered with the authentic GenLayer neural prism & consensus identity.</p>
+        </header>
+
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <span class="control-label">Theme Preview:</span>
+                <button class="btn-toggle active" id="themeDarkBtn" onclick="setTheme('dark')">🌙 Dark Mode</button>
+                <button class="btn-toggle" id="themeLightBtn" onclick="setTheme('light')">☀️ Light Mode</button>
+            </div>
+            <div class="control-group">
+                <span class="control-label">Animation Speed:</span>
+                <button class="btn-toggle active" id="speed1x" onclick="setSpeed(1)">1.0x (Standard)</button>
+                <button class="btn-toggle" id="speed05x" onclick="setSpeed(0.5)">0.5x (Slow Motion)</button>
+            </div>
+        </div>
+
+        <!-- Showcase Grid -->
+        <div class="showcase-grid">
+            
+            <!-- SPINNER 1: The Neural Prism (RECOMMENDED HERO) -->
+            <div class="card">
+                <span class="card-tag">👑 Recommended Hero</span>
+                <div class="spinner-stage">
+                    <div class="gl-spinner-prism" id="heroSpinner">
+                        <svg class="gl-prism-svg" viewBox="0 0 98 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="prismLeftGrad" x1="0" y1="0" x2="44" y2="92" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00F2FE"/>
+                                    <stop offset="100%" stop-color="#4FACFE"/>
+                                </linearGradient>
+                                <linearGradient id="prismRightGrad" x1="53" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#8A2BE2"/>
+                                    <stop offset="100%" stop-color="#4FACFE"/>
+                                </linearGradient>
+                                <linearGradient id="prismCoreGrad" x1="39" y1="43" x2="58" y2="67" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00F5A0"/>
+                                    <stop offset="100%" stop-color="#00F2FE"/>
+                                </linearGradient>
+                                <linearGradient id="orbitRingGrad" x1="0" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00F2FE" stop-opacity="1"/>
+                                    <stop offset="50%" stop-color="#8A2BE2" stop-opacity="0.3"/>
+                                    <stop offset="100%" stop-color="#00F5A0" stop-opacity="1"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Outer Consensus Orbit Ring -->
+                            <circle class="gl-prism-ring" cx="48.5" cy="46" r="42" stroke="url(#orbitRingGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="70 210"/>
+
+                            <!-- Left Shard (GenLayer Brand Glyph Left) -->
+                            <polygon class="gl-shard-left" fill="url(#prismLeftGrad)" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"/>
+                            
+                            <!-- Right Shard (GenLayer Brand Glyph Right) -->
+                            <polygon class="gl-shard-right" fill="url(#prismRightGrad)" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"/>
+                            
+                            <!-- Core Neural Jewel (Adjudication Core) -->
+                            <polygon class="gl-shard-core" fill="url(#prismCoreGrad)" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>GenLayer Neural Prism</h3>
+                <p>Authentic brand geometry with harmonious dynamic shard breathing and a smooth orbiting consensus ring.</p>
+
+                <button class="btn-copy-code" onclick="copySnippet('hero-svg')">
+                    📋 Copy Standalone Animated SVG
+                </button>
+            </div>
+
+            <!-- SPINNER 2: Consensus Orbit Ring -->
+            <div class="card">
+                <span class="card-tag">🪐 Multi-Validator</span>
+                <div class="spinner-stage">
+                    <div class="gl-spinner-orbit">
+                        <svg class="gl-orbit-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="orbGrad1" x1="0" y1="0" x2="100" y2="100">
+                                    <stop offset="0%" stop-color="#00F2FE"/>
+                                    <stop offset="50%" stop-color="#8A2BE2"/>
+                                    <stop offset="100%" stop-color="#00F5A0"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,0.1)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="38" stroke="url(#orbGrad1)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="60 180"/>
+                            
+                            <!-- Static Center Glyph -->
+                            <g transform="translate(25, 23) scale(0.52)">
+                                <polygon fill="#00F2FE" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"/>
+                                <polygon fill="#8A2BE2" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"/>
+                                <polygon fill="#00F5A0" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+                            </g>
+
+                            <!-- Validator Nodes Orbiting -->
+                            <circle class="gl-orbit-node" cx="50" cy="12" r="4.5" fill="#00F2FE"/>
+                            <circle class="gl-orbit-node" cx="88" cy="50" r="4.5" fill="#8A2BE2" style="animation-delay: 0.6s"/>
+                            <circle class="gl-orbit-node" cx="50" cy="88" r="4.5" fill="#00F5A0" style="animation-delay: 1.2s"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Consensus Orbit</h3>
+                <p>Represents multi-validator agreement and the Equivalence Principle with orbiting neural validator nodes.</p>
+
+                <button class="btn-copy-code" onclick="copySnippet('orbit-svg')">
+                    📋 Copy Standalone Animated SVG
+                </button>
+            </div>
+
+            <!-- SPINNER 3: Quantum Shard Pulse -->
+            <div class="card">
+                <span class="card-tag">⚡ Ultra Lightweight</span>
+                <div class="spinner-stage">
+                    <div class="gl-spinner-shard">
+                        <svg class="gl-shard-svg" viewBox="0 0 98 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="shardGrad" x1="0" y1="0" x2="98" y2="92">
+                                    <stop offset="0%" stop-color="#00F2FE"/>
+                                    <stop offset="100%" stop-color="#8A2BE2"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon fill="url(#shardGrad)" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35" opacity="0.9"/>
+                            <polygon fill="url(#shardGrad)" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35" opacity="0.9"/>
+                            <polygon fill="#00F5A0" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>Quantum Shard Pulse</h3>
+                <p>Minimalist rotation and pulse with zero extraneous markup. Optimized for micro-loading states and buttons.</p>
+
+                <button class="btn-copy-code" onclick="copySnippet('shard-svg')">
+                    📋 Copy Standalone Animated SVG
+                </button>
+            </div>
+
+        </div>
+
+        <!-- React / Next.js Export Section -->
+        <div class="code-preview-card">
+            <div class="code-header">
+                <div class="code-title">📦 Ready-to-Drop React/Next.js Component (<code>GenLayerSpinner.tsx</code>)</div>
+                <button class="btn-toggle" onclick="copySnippet('react-component')">📋 Copy Component Code</button>
+            </div>
+            <pre><code>import React from 'react';
+
+export interface GenLayerSpinnerProps {
+  size?: number;
+  className?: string;
+}
+
+export const GenLayerSpinner: React.FC&lt;GenLayerSpinnerProps&gt; = ({
+  size = 64,
+  className = '',
+}) =&gt; {
+  return (
+    &lt;div
+      className={`inline-flex items-center justify-center ${className}`}
+      style={{ width: size, height: size }}
+      role="status"
+      aria-label="Loading GenLayer..."
+    &gt;
+      &lt;svg
+        viewBox="0 0 98 92"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{ width: '100%', height: '100%', overflow: 'visible' }}
+      &gt;
+        &lt;defs&gt;
+          &lt;linearGradient id="glLeft" x1="0" y1="0" x2="44" y2="92" gradientUnits="userSpaceOnUse"&gt;
+            &lt;stop offset="0%" stopColor="#00F2FE" /&gt;
+            &lt;stop offset="100%" stopColor="#4FACFE" /&gt;
+          &lt;/linearGradient&gt;
+          &lt;linearGradient id="glRight" x1="53" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse"&gt;
+            &lt;stop offset="0%" stopColor="#8A2BE2" /&gt;
+            &lt;stop offset="100%" stopColor="#4FACFE" /&gt;
+          &lt;/linearGradient&gt;
+          &lt;linearGradient id="glCore" x1="39" y1="43" x2="58" y2="67" gradientUnits="userSpaceOnUse"&gt;
+            &lt;stop offset="0%" stopColor="#00F5A0" /&gt;
+            &lt;stop offset="100%" stopColor="#00F2FE" /&gt;
+          &lt;/linearGradient&gt;
+          &lt;linearGradient id="glRing" x1="0" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse"&gt;
+            &lt;stop offset="0%" stopColor="#00F2FE" /&gt;
+            &lt;stop offset="50%" stopColor="#8A2BE2" stopOpacity="0.3" /&gt;
+            &lt;stop offset="100%" stopColor="#00F5A0" /&gt;
+          &lt;/linearGradient&gt;
+        &lt;/defs&gt;
+        &lt;circle
+          cx="48.5"
+          cy="46"
+          r="42"
+          stroke="url(#glRing)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="70 210"
+          style={{
+            animation: 'glRingSpin 2.4s linear infinite',
+            transformOrigin: '48.5px 46px',
+          }}
+        /&gt;
+        &lt;polygon
+          fill="url(#glLeft)"
+          points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"
+          style={{
+            animation: 'glShardLeft 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+            transformOrigin: '48px 46px',
+          }}
+        /&gt;
+        &lt;polygon
+          fill="url(#glRight)"
+          points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"
+          style={{
+            animation: 'glShardRight 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+            transformOrigin: '48px 46px',
+          }}
+        /&gt;
+        &lt;polygon
+          fill="url(#glCore)"
+          points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"
+          style={{
+            animation: 'glShardCore 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+            transformOrigin: '48px 55px',
+          }}
+        /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✅ Code Copied to Clipboard!</div>
+
+    <script>
+        function setTheme(theme) {
+            if (theme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeLightBtn').classList.add('active');
+                document.getElementById('themeDarkBtn').classList.remove('active');
+            } else {
+                document.body.classList.remove('light-theme');
+                document.getElementById('themeDarkBtn').classList.add('active');
+                document.getElementById('themeLightBtn').classList.remove('active');
+            }
+        }
+
+        function setSpeed(speed) {
+            const elements = document.querySelectorAll('.gl-shard-left, .gl-shard-right, .gl-shard-core, .gl-prism-ring, .gl-orbit-svg, .gl-shard-svg');
+            const factor = speed === 0.5 ? '4.8s' : '2.4s';
+            elements.forEach(el => {
+                el.style.animationDuration = factor;
+            });
+            if (speed === 0.5) {
+                document.getElementById('speed05x').classList.add('active');
+                document.getElementById('speed1x').classList.remove('active');
+            } else {
+                document.getElementById('speed1x').classList.add('active');
+                document.getElementById('speed05x').classList.remove('active');
+            }
+        }
+
+        function copySnippet(type) {
+            let code = '';
+            if (type === 'hero-svg') {
+                code = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 92" width="64" height="64" fill="none">
+  <style>
+    @keyframes glRingSpin { 0% { transform: rotate(0deg); stroke-dashoffset: 280; } 50% { stroke-dashoffset: 70; transform: rotate(180deg); } 100% { transform: rotate(360deg); stroke-dashoffset: -140; } }
+    @keyframes glShardLeft { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; } 25% { transform: translate(-3px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.8)); } 75% { transform: translate(2px, 1px) scale(0.96); opacity: 0.8; } }
+    @keyframes glShardRight { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.95; } 25% { transform: translate(3px, -2px) scale(1.04); opacity: 1; filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.8)); } 75% { transform: translate(-2px, 1px) scale(0.96); opacity: 0.8; } }
+    @keyframes glShardCore { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 10px #00F5A0); } }
+    .ring { animation: glRingSpin 2.4s linear infinite; transform-origin: 48.5px 46px; }
+    .shard-l { animation: glShardLeft 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 46px; }
+    .shard-r { animation: glShardRight 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 46px; }
+    .shard-c { animation: glShardCore 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-origin: 48px 55px; }
+  </style>
+  <defs>
+    <linearGradient id="glLeft" x1="0" y1="0" x2="44" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00F2FE"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient>
+    <linearGradient id="glRight" x1="53" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8A2BE2"/><stop offset="100%" stop-color="#4FACFE"/></linearGradient>
+    <linearGradient id="glCore" x1="39" y1="43" x2="58" y2="67" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00F5A0"/><stop offset="100%" stop-color="#00F2FE"/></linearGradient>
+    <linearGradient id="glRing" x1="0" y1="0" x2="98" y2="92" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00F2FE"/><stop offset="50%" stop-color="#8A2BE2" stop-opacity="0.3"/><stop offset="100%" stop-color="#00F5A0"/></linearGradient>
+  </defs>
+  <circle class="ring" cx="48.5" cy="46" r="42" stroke="url(#glRing)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="70 210"/>
+  <polygon class="shard-l" fill="url(#glLeft)" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"/>
+  <polygon class="shard-r" fill="url(#glRight)" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"/>
+  <polygon class="shard-c" fill="url(#glCore)" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+</svg>`;
+            } else if (type === 'orbit-svg') {
+                code = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" fill="none">
+  <style>
+    @keyframes glOrbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .orbit-g { animation: glOrbit 3.6s linear infinite; transform-origin: 50px 50px; }
+  </style>
+  <defs>
+    <linearGradient id="orbGrad" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#00F2FE"/><stop offset="50%" stop-color="#8A2BE2"/><stop offset="100%" stop-color="#00F5A0"/></linearGradient>
+  </defs>
+  <g class="orbit-g">
+    <circle cx="50" cy="50" r="38" stroke="url(#orbGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 180"/>
+    <circle cx="50" cy="12" r="4" fill="#00F2FE"/>
+    <circle cx="88" cy="50" r="4" fill="#8A2BE2"/>
+    <circle cx="50" cy="88" r="4" fill="#00F5A0"/>
+  </g>
+  <g transform="translate(25, 23) scale(0.52)">
+    <polygon fill="#00F2FE" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35"/>
+    <polygon fill="#8A2BE2" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35"/>
+    <polygon fill="#00F5A0" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+  </g>
+</svg>`;
+            } else if (type === 'shard-svg') {
+                code = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 92" width="64" height="64" fill="none">
+  <style>
+    @keyframes glShardSpin { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.1) rotate(180deg); } }
+    .shard-spin { animation: glShardSpin 2s ease-in-out infinite; transform-origin: 48px 46px; }
+  </style>
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="98" y2="92"><stop offset="0%" stop-color="#00F2FE"/><stop offset="100%" stop-color="#8A2BE2"/></linearGradient>
+  </defs>
+  <g class="shard-spin">
+    <polygon fill="url(#sg)" points="44.26,32.35 27.72,67.12 43.29,74.9 0,91.93 44.26,0 44.26,32.35" opacity="0.9"/>
+    <polygon fill="url(#sg)" points="53.5,32.35 70.04,67.12 54.47,74.9 97.76,91.93 53.5,0 53.5,32.35" opacity="0.9"/>
+    <polygon fill="#00F5A0" points="48.64,43.78 58.33,62.94 48.64,67.69 39.47,62.92 48.64,43.78"/>
+  </g>
+</svg>`;
+            } else if (type === 'react-component') {
+                const pre = document.querySelector('pre code');
+                code = pre ? pre.innerText : '';
+            }
+
+            navigator.clipboard.writeText(code).then(() => {
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
